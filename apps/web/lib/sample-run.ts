@@ -5,7 +5,8 @@ import path from "node:path";
 import { Event } from "@lab/schema";
 import { cacheLife } from "next/cache";
 
-// A contract fixture, not a real run. Read at build time; pages using it stay static.
+// A contract fixture, not a real run. Pages using it prerender, but HTML-limited bots (LinkedIn, X,
+// Slack) get a fresh render that reads it at runtime, so next.config.ts traces it into the deploy.
 const SAMPLE = path.join(/*turbopackIgnore: true*/ process.cwd(), "../../packages/schema/fixtures/logs/valid/full_run.jsonl");
 
 export async function getSampleLog(): Promise<string> {

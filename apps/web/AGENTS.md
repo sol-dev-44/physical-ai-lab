@@ -27,6 +27,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Share images (`opengraph-image.tsx`) go through `lib/og.tsx`. Reading files inside the handler
   counts as uncached data and makes the route dynamic (ƒ); read fonts at module load instead, and give
   `[slug]` image routes their own `generateStaticParams`. Check the build output shows ○ or ●.
+- Link-preview bots (LinkedIn, X, Slack) skip the prerendered page and get a fresh render, so a file a
+  static page reads must still be in `outputFileTracingIncludes` or the page 500s for them on Vercel only.
+  `pnpm smoke` checks this against a production build.
 - `export const dynamicParams` (and other route segment configs) fail the build under Cache Components.
 - Above-the-fold animation is CSS (see `animate-log-line`), so it paints before hydration. A `motion`
   animation that starts at `opacity: 0` stays invisible until JavaScript runs.

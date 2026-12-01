@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": [
       "../../content/**/*",
+      // The sample run on / and /harness/replay (lib/sample-run.ts). Link-preview bots get a
+      // fresh render instead of the prerendered page, and that render reads this file.
+      "../../packages/schema/fixtures/logs/valid/full_run.jsonl",
       // Fonts for the share images (lib/og.tsx), in case an image re-renders at runtime.
       "./node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf",
       "./node_modules/geist/dist/fonts/geist-mono/GeistMono-Regular.ttf",

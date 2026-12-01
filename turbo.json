@@ -10,6 +10,7 @@
     "typecheck": { "dependsOn": ["^build"] },
     "lint": { "dependsOn": ["^build"] },
     "test": { "dependsOn": ["^build"] },
+    "smoke": { "dependsOn": ["build"], "cache": false },
     "gen": { "outputs": ["schema/**"] },
     "dev": { "cache": false, "persistent": true }
   }
